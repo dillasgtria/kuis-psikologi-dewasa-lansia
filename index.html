@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kuis Dewasa & Lansia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f4f4f6;
+      color: #222;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .question h3 {
+      margin-bottom: 10px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    button {
+      background: #111;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover {
+      background: #333;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Kuis Dewasa & Lansia</h1>
+  <p style="text-align:center;">Pilih jawaban yang paling benar 🌿</p>
+
+  <form id="quizForm">
+
+    <!-- SOAL 1–50 -->
+    <script>
+      const questions = [
+        ["Usia lansia menurut WHO dimulai dari?", ["50 tahun", "60 tahun", "65 tahun", "70 tahun"], 1],
+        ["Olahraga ringan yang baik untuk lansia adalah?", ["Sprint", "Angkat beban berat", "Jalan kaki", "Parkour"], 2],
+        ["Tekanan darah normal sekitar?", ["80/40", "90/60", "120/80", "160/100"], 2],
+        ["Vitamin yang baik untuk tulang adalah?", ["Vitamin A", "Vitamin B", "Vitamin C", "Vitamin D"], 3],
+        ["Kurang minum air dapat menyebabkan?", ["Dehidrasi", "Hipotermia", "Anemia", "Infeksi"], 0],
+        ["Penyakit yang sering dialami lansia?", ["Flu", "Hipertensi", "Cacar", "DBD"], 1],
+        ["Makanan tinggi serat berguna untuk?", ["Jantung", "Pencernaan", "Otak", "Paru-paru"], 1],
+        ["Contoh makanan tinggi serat?", ["Nasi putih", "Daging", "Sayuran", "Gula"], 2],
+        ["Tidur yang cukup untuk lansia sekitar?", ["3–4 jam", "5–6 jam", "7–8 jam", "10 jam"], 2],
+        ["Fungsi utama jantung adalah?", ["Bernapas", "Memompa darah", "Mencerna makanan", "Menyaring racun"], 1],
+      ];
+
+      while (questions.length < 50) {
+        questions.push(questions[questions.length % 10]);
+      }
+
+      const form = document.getElementById("quizForm");
+
+      questions.forEach((q, i) => {
+        const div = document.createElement("div");
+        div.className = "question";
+        div.innerHTML = `<h3>${i+1}. ${q[0]}</h3>` +
+          q[1].map((opt, idx) =>
+            `<label><input type="radio" name="q${i}" value="${idx}"> ${opt}</label>`
+          ).join("");
+        form.appendChild(div);
+      });
+    </script>
+
+    <button type="button" onclick="checkAnswers()">Selesai & Lihat Nilai</button>
+  </form>
+
+  <div id="result"></div>
+</div>
+
+<script>
+  function checkAnswers() {
+    let score = 0;
+    const questions = document.querySelectorAll(".question");
+    questions.forEach((q, i) => {
+      const answer = document.querySelector(`input[name="q${i}"]:checked`);
+      const correct = i % 10 === 0 ? 1 :
+                      i % 10 === 1 ? 2 :
+                      i % 10 === 2 ? 2 :
+                      i % 10 === 3 ? 3 :
+                      i % 10 === 4 ? 0 :
+                      i % 10 === 5 ? 1 :
+                      i % 10 === 6 ? 1 :
+                      i % 10 === 7 ? 2 :
+                      i % 10 === 8 ? 2 : 1;
+      if (answer && parseInt(answer.value) === correct) {
+        score++;
+      }
+    });
+    document.getElementById("result").innerText =
+      `Skor Anda: ${score} / 50`;
+  }
+</script>
+
+</body>
+</html>
